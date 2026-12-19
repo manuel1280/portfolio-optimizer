@@ -3,7 +3,7 @@
 API en Python que recibe retornos diarios y devuelve el portafolio con mayor retorno histórico, sin pasar de un límite de riesgo ni de un peso máximo por activo.
 
 ```bash
-curl -X POST http://localhost:8000/optimize-portfolio \
+curl -X POST https://jb-portfolio-optimizer-c42ade125636.herokuapp.com/optimize-portfolio \
   -H "Content-Type: multipart/form-data" \
   -F "file=@returns.csv" \
   -F "risk_level=1.0" \
@@ -14,7 +14,7 @@ curl -X POST http://localhost:8000/optimize-portfolio \
 { "optimal_portfolio": { "SPY US Equity": 0.15, "FTEC US Equity": 0.056001, "...": 0.0 } }
 ```
 
-La documentación interactiva está en `/docs`.
+El servicio está publicado en <https://jb-portfolio-optimizer-c42ade125636.herokuapp.com>, con documentación interactiva en [`/docs`](https://jb-portfolio-optimizer-c42ade125636.herokuapp.com/docs).
 
 ## Parámetros
 

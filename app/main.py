@@ -1,7 +1,7 @@
 from typing import Annotated
 
 from fastapi import FastAPI, File, Form, HTTPException, Request, UploadFile
-from fastapi.responses import JSONResponse
+from fastapi.responses import JSONResponse, RedirectResponse
 from pydantic import BaseModel
 
 from app.errors import PortfolioError
@@ -24,6 +24,11 @@ class PortfolioResponse(BaseModel):
 @app.exception_handler(PortfolioError)
 def portfolio_error(_: Request, error: PortfolioError) -> JSONResponse:
     return JSONResponse(status_code=422, content={"detail": str(error)})
+
+
+@app.get("/", include_in_schema=False)
+def root() -> RedirectResponse:
+    return RedirectResponse("/docs")
 
 
 @app.get("/health")

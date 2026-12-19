@@ -79,3 +79,8 @@ def test_file_over_the_limit(monkeypatch):
 
 def test_health():
     assert client.get("/health").json() == {"status": "ok"}
+
+
+def test_root_leads_to_the_documentation():
+    response = client.get("/", follow_redirects=False)
+    assert response.headers["location"] == "/docs"
